@@ -142,8 +142,8 @@
       <span class="q">Passt das in dein Auto?</span>
     </div>
     <div class="stats">
-      <div class="stat"><b id="statPieces">0</b><span>Teile</span></div>
-      <div class="stat"><b id="statFill">0%</b><span>Ziel 90%</span></div>
+      <div class="stat"><b id="statPieces">0</b><span>von 6 Teilen</span></div>
+      <div class="stat"><b id="statFill">0%</b><span>voll</span></div>
     </div>
   </header>
 
@@ -172,7 +172,7 @@
   <div class="card pop">
     <div class="kicker">MUVN × dein IKEA-Einkauf</div>
     <h1>Pack den Kofferraum</h1>
-    <p>Zieh die IKEA-Teile in den Kofferraum. Ab <b>90% voll</b> gewinnst du.</p>
+    <p>Zieh die IKEA-Teile in den Kofferraum. Verstau <b>6 Teile</b>, dann gewinnst du.</p>
     <div class="startform">
       <input id="emailInput" class="field" type="email" inputmode="email" autocomplete="email" placeholder="deine@email.de" aria-label="E-Mail-Adresse">
       <label class="consent"><input type="checkbox" id="nlConsent"><span>Ja, ich möchte den MUVN Newsletter. Abmelden jederzeit möglich.</span></label>
@@ -202,7 +202,7 @@
 <script>
 (function(){
   "use strict";
-  var COLS=5, ROWS=4, TOTAL=COLS*ROWS, WINCELLS=18;
+  var COLS=5, ROWS=4, TOTAL=COLS*ROWS, WINCELLS=18, WIN_PIECES=6;
   var COLORS={green:'#00E38B',teal:'#4FD1C5',sand:'#F4C65B',lilac:'#B7A6FF',slate:'#C3CEDF',coral:'#FF9E7A'};
   var CATALOG=[
     {n:'PAX',e:'🚪',w:2,h:3,c:'green'},
@@ -326,7 +326,7 @@
     var filled=0;for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++)if(grid[r][c])filled++;
     var pct=Math.round(filled/TOTAL*100);
     var left=queue.length-idx;
-    var win=filled>=WINCELLS;
+    var win=placed.length>=WIN_PIECES;
     var reward=document.getElementById('endReward');
     var kick=document.getElementById('endKicker');
     var rb=document.getElementById('rewardBig'), rs=document.getElementById('rewardSub');
@@ -334,14 +334,14 @@
       reward.classList.add('win');
       kick.textContent='Stark gepackt 🏆';
       endTitle.textContent='Fast alles verstaut!';
-      endText.textContent='Du hast den Kofferraum zu '+pct+'% gefüllt. Ziel waren 90% — stark gepackt!';
+      endText.textContent='Du hast '+placed.length+' Teile verstaut. Geschafft!';
       rb.textContent='15% auf deinen nächsten Transport';
       rs.textContent='Hol dir deinen Gutschein direkt am Stand.';
     }else{
       reward.classList.remove('win');
       kick.textContent='Kofferraum voll 🚗';
       endTitle.textContent='Passt nicht alles rein';
-      endText.textContent='Dein Kofferraum war '+pct+'% voll. Zum Gewinnen brauchst du 90%, es dürfen also höchstens 2 Felder frei bleiben. Kennst du das? Genau dafür gibt es MUVN.';
+      endText.textContent='Du hast '+placed.length+' von '+WIN_PIECES+' Teilen verstaut. Für den Gewinn brauchst du '+WIN_PIECES+'. Kennst du das? Genau dafür gibt es MUVN.';
       rb.textContent='Dein Trostpreis wartet';
       rs.textContent='Komm an den Stand und hol ihn dir ab.';
     }
